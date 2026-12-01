@@ -331,8 +331,8 @@ without counts and strata with fewer interviews than a chosen threshold.
 on pilot inputs. These functions answer different questions, and none
 establishes that the interviews cover the fishing represented by the counts.
 
-The estimators do catch the coarsest version of the gap. A catch total refuses
-a stratum that has counted effort but no catch rate, rather than leaving its
+The estimators do catch the coarsest version of the gap. A catch total refuses a
+stratum that has counted effort but no catch rate, rather than leaving its
 fishing out of the total, and in the development version a catch rate pooled
 across strata refuses a stratum that was fished but has no usable interviews.
 Both work at the level of whole strata. Neither compares, within a stratum, when
@@ -369,9 +369,8 @@ and hour by hour, in two layers:
   can establish a gap.
 - **The data.** It compares the anglers counted in each hour with the hours the
   interviewed trips fished in it, and reports the share of counted effort that
-  fell in hours with no interviewed fishing. This layer can only point to a
-  gap: in a small sample an hour can be missed by chance under a plan that
-  covers it.
+  fell in hours with no interviewed fishing. This layer can only point to a gap:
+  in a small sample an hour can be missed by chance under a plan that covers it.
 
 It needs clock times: the count times (`count_time_col` in `add_counts()`) and
 each interview's `trip_start` and `interview_time`. Anything it cannot judge, an
@@ -379,9 +378,9 @@ hour with no count or interviews with no clock time, is reported as unknown,
 never as covered. It changes no estimate; it is a report to read before
 reporting a total.
 
-The example below follows the simulation: a 60-day stratum with 20 sampled
-days, counts through the day with a busier evening, and every interview taken
-during the morning shift.
+The example below follows the simulation: a 60-day stratum with 20 sampled days,
+counts through the day with a busier evening, and every interview taken during
+the morning shift.
 
 ```r
 library(tidycreel)
@@ -442,8 +441,7 @@ weekday (300 interviews):
 
 The plan gave evening trips a chance, so the plan layer finds no gap. The data
 layer does: 59% of the counted effort fell in hours that no interviewed trip
-fished. The plan was not followed, or the evening interviews were never
-entered.
+fished. The plan was not followed, or the evening interviews were never entered.
 
 ```r
 # ...or the plan itself was morning-only
